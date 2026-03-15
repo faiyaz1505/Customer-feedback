@@ -24,4 +24,16 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
 
     }
+
+    @ExceptionHandler
+    public ResponseEntity<Response> exception(Exception e){
+        Response response= new Response();
+        response.setStatus("Failure");
+        response.setStatusMsg("Some error occurred");
+        List<String> error=new ArrayList<>();
+        error.add(e.getMessage());
+        response.setErrors(error);
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+
+    }
 }
